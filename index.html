@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="shortcut icon"
+      href="images/favicon.png"
+      type="image/x-icon"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>ContactHub - Smart Contact Manager</title>  
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/media.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#navbarSupportedContent">
+    <!-- nav bar -->
+      <nav class="navbar navbar-expand-md   fixed-top px-lg-5  ">  
+    <div class="container-fluid ">
+    <div class="d-flex ">
+      <a class="navbar-brand me-lg-4 " href="#" >
+      <div class="d-flex align-items-center">
+          <span class="nav-icon text-center me-3"><i class="fa-solid fa-address-book "></i></span>
+        <div class="logo-text ">
+          <p class="m-0">Contact<span>Hub</span></p>
+          <p class="m-0 d-none d-sm-block">Smart Contact Manager</p>
+        </div>
+      </div>
+      </a>
+    </div>
+      <div class="" id="navbarSupportedContent">
+        <ul class="navbar-nav gap-0 ms-md-auto  flex-row align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <button class="bttn border-0 me-2 me-sm-0 open">
+                <span class="me-1"><i class="fa-solid fa-plus "></i></span>
+                Add <span class="d-none d-sm-inline-block">Contact</span></button>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <span class="font-hover d-none d-sm-block"><i class="fa-solid fa-bell "></i></span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <span class="font-hover d-none d-sm-block"><i class="fa-solid fa-gear "></i></span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <span>
+                <img src="images/avatar-2.jpg" class="nav-img " style="width:40px;" alt="">
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+      </nav>
+      <!-- section model -->
+       <div class="modelContainer position-fixed  fixed-top  d-none  justify-content-center align-items-center">
+        <div class="model-add bg-white rounded-4">
+        <div class="model-head d-flex justify-content-between align-items-center">
+          <h2 class="m-0" id="h2Contant">Add New Contact</h2>
+          <span class="close "><i class="fa-solid fa-xmark fa-lg"></i></span>
+        </div>
+        <div class="model-body">
+          <form>
+            <div class="text-center mb-4">
+             <div class="form-img position-relative">
+               <span id="udateIcon" class="form-span d-block m-auto  rounded-circle text-white d-flex justify-content-center align-items-center"><i class="fa-solid fa-user"></i></span>
+              <img src="" alt="" class="position-absolute">
+             </div>
+                <div class="file-upload  rounded-3    mx-auto">
+                <input type="file" id="file-upload" class="hidden-file-input">
+                <label for="file-upload" class="custom-button">
+                  <span class="me-1"><i class="fa-solid fa-camera"></i></span>
+                  Change Photo</label>
+            </div>
+          </div>
+          <div class="mb-3">
+              <label for="name" class="form-label">Full Name <span>*</span></label>
+          <input type="text"oninput="validatInputs(this)" class="form-control" id="name" name="full-name"  placeholder="Enter Full Name">
+          <div class="text-danger d-none mt-2">
+            Name should contain only letters and spaces (2-50 characters)
+          </div>
+           </div>
+          <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number <span>*</span></label>
+          <input type="tel"max="11" oninput="validatInputs(this)" name="phone-numper"  class="form-control" id="phone" placeholder="e.g.,01012345678">
+          <div class="text-danger d-none mt-2">
+            Please enter a valid Egyptian phone number
+          </div>
+           </div>
+          <div class="mb-3">
+              <label for="text" class="form-label">Email address</label>
+          <input type="text" oninput="validatInputs(this)" name="email"  class="form-control" id="email" placeholder="name@example.com">
+          <div class="text-danger d-none  mt-2">
+            Please enter a valid email address
+          </div>
+           </div>
+            <div class="mb-3">
+              <label for="address" class="form-label">Address</label>
+          <input type="text" class="form-control" name="address" id="address"  placeholder="Enter Address">
+           </div>
+           <div class="mb-3">
+           <label for="select" class="form-label">Group</label>
+           <select class="form-select" id="select" name="select" aria-label="Default select example">
+            <option selected>Select A Group</option>
+            <option value="Family">Family</option>
+            <option value="Friends">Friends</option>
+            <option value="Work">Work</option>
+            <option value="School">School</option>
+            <option value="Other">Other</option>
+          </select>
+          </div>
+         <div class="mb-3">
+          <label for="message" class="form-label">Notes</label>
+          <textarea class="form-control" name="message" id="message" rows="2" placeholder="Add Notes About This Contant"></textarea>
+        </div>
+          <div class="d-flex gap-3 mt-4 mb-3">
+             <div class="form-check">
+          <input class="form-check-input" type="checkbox"  id="checkone"  >
+          <label class="form-check-label" for="checkone">
+            <span class="ms-1"><i class="fa-solid fa-star"></i></span>
+            Favorite
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox"  id="checktwo" >
+          <label class="form-check-label" for="checktwo">
+            <span class="ms-1"><i class="fa-solid fa-heart-pulse"></i></span>
+            Emergency
+          </label>
+        </div>
+          </div>
+          <div class="d-flex justify-content-between mt-5">
+            <button class="rounded-4 cancel">Cancel</button>
+          <button class="rounded-4 submit" type="submit">
+            <span><i class="fa-solid fa-check"></i></span>
+            Save Contant
+          </button>
+          <button class="rounded-4 submit d-none" type="submit"  id="updateBtn">
+            <span><i class="fa-solid fa-check"></i></span>
+           add Contant
+          </button>
+          </div>
+          </form>
+        </div>
+       </div>
+       </div>
+      <!-- section home -->
+      <section class="home min-vh-100" id="home">
+        <div class="container-fluid  px-lg-5 ">
+          <div class="row px-lg-3" >
+           <div class="col-6 col-md-4">
+            <div class="counter-card d-flex align-items-center gap-3 ">
+              <div class="counter-icon  counter-icon1 ">
+                <span><i class="fa-solid fa-users"></i></span>
+              </div>
+              <div class="counter-text">
+                <p class="m-0">TOTAL</p>
+                <span id="total"></span>
+              </div>
+            </div>
+           </div>
+           <div class="col-6 col-md-4">
+            <div class="counter-card d-flex align-items-center gap-3 ">
+              <div class="counter-icon  counter-icon2 ">
+                <span><i class="fa-solid fa-star"></i></span>
+              </div>
+              <div class="counter-text">
+                <p class="m-0">FAVORITES</p>
+                <span>0</span>
+              </div>
+            </div>
+           </div>
+           <div class="col-6 col-md-4 mt-3 mt-md-0">
+            <div class="counter-card d-flex align-items-center gap-3 ">
+              <div class="counter-icon  counter-icon3 ">
+                <span><i class="fa-solid fa-heart-pulse"></i></span>
+              </div>
+              <div class="counter-text">
+                <p class="m-0">EMERGENCY</p>
+                <span>0</span>
+              </div>
+            </div>
+           </div>
+          
+          </div>
+          <div class="row px-lg-3 mt-4">
+            <div class="col-12 col-xl-9">
+              <div class="right-side">
+                <h1 class="mx-0 mt-2 mb-1">All Contacts</h1>
+                <p class="m-0">Manage and organize your <span id="contacts"></span> contacts</p>
+                  <div class="my-4 position-relative ">
+                    <div class="position-absolute  search-icon ms-1">
+                      <i class="fa-solid fa-magnifying-glass fa-md"></i>
+                    </div>
+                    <input type="search" class="form-control searsh " id="searchInput" placeholder="Search by name,phone, or email...">
+                  </div>
+                  <!--  -->
+                       <div class="text-center mt-5 not-found d-none">
+                      <span class="nav-icon text-center me-3"><i class="fa-solid fa-address-book "></i></span>
+                      <p class="m-0 mt-5">No contacts Found</p>
+                      <p>Click "Add Contant" To Get Started</p>
+                    </div>
+                  <!--  -->
+                  <div class="row g-2" id="myRow">
+                                  
+                  </div>
+              </div>
+            </div>
+            <div class="col-12 col-xl-3">
+              <div class="favorites-said mt-4 mt-xlg-2 mb-4">
+                <div class="header d-flex align-items-center gap-2">
+                  <div class="said-icon">
+                    <span><i class="fa-solid fa-star fa-sm"></i></span>
+                  </div>
+                  <div class="said-contan">
+                    <p class="m-0">Favorites</p>
+                    <span>Quick access to starred contacts</span>
+                  </div>
+                </div>
+                <div class="said-body">
+                  <div class="row ">
+                  <div class="col-12 col-sm-6 col-xl-12">
+                    <div class="card-number d-flex justify-content-between align-items-center">
+                      <div class="number-left d-flex align-items-center gap-2">
+                        <span>NM</span>
+                        <div class="number-contant ">
+                          <p class="m-0">Nourhan Ali Mahmoud</p>
+                          <span>0115284345</span>
+                        </div>
+                      </div>
+                      <div class="number-right">
+                        <a href="tel:0115284345"><span><i class="fa solid fa-phone fa-sm"></i></span></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div class="emergency-said">
+                <div class="header d-flex align-items-center gap-2">
+                  <div class="said-icon">
+                    <span><i class="fa-solid fa-heart-pulse fa-sm"></i></span>
+                  </div>
+                  <div class="said-contan">
+                    <p class="m-0">Emergency</p>
+                    <span>Important contacts for urgent calls</span>
+                  </div>
+                </div>
+                <div class="said-body">
+                  <div class="row ">
+                  <div class="col-12 col-sm-6 col-xl-12">
+                    <div class="card-number d-flex justify-content-between align-items-center">
+                      <div class="number-left d-flex align-items-center gap-2">
+                        <span>SA</span>
+                        <div class="number-contant ">
+                          <p class="m-0">sama ahmed</p>
+                          <span>01156284645</span>
+                        </div>
+                      </div>
+                      <div class="number-right">
+                        <a href="tel:01156284645"><span><i class="fa solid fa-phone fa-sm"></i></span></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>
+
